@@ -63,7 +63,7 @@ class UTMOSScorer:
             wav, sr = torchaudio.load(wav_path)
             if sr != self.UTMOS_SR:
                 wav = torchaudio.functional.resample(wav, sr, self.UTMOS_SR)
-            if wav.shape[0] > 1:
+            if wav.shape[0] > 1:  # convert stereo to mono
                 wav = wav.mean(0, keepdim=True)
 
             inputs = self._processor(
