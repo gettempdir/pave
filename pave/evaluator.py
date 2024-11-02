@@ -213,3 +213,16 @@ class PAVEEvaluator:
 
         print(f"[PAVE] Results saved to {self.config.output_dir}/")
         return csv_path
+
+    def export_markdown(
+        self,
+        results: Dict[str, MetricResult],
+        title: str = "Evaluation Results",
+    ) -> str:
+        """Return a Markdown-formatted results table string."""
+        header = f"## {title}\n\n"
+        table = "| Metric | Mean | Std | N | Failed |\n"
+        table += "|--------|------|-----|---|--------|\n"
+        for name, r in results.items():
+            table += f"| {name} | {r.mean:.4f} | {r.std:.4f} | {len(r.scores)} | {len(r.failed)} |\n"
+        return header + table
